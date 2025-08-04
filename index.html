@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campeonatos Municipais - Igrejinha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Campeonatos Municipais de Igrejinha</h1>
+    </header>
+
+    <main>
+        <div class="selector-container top-selector">
+            <label for="campeonato-select">Selecionar Campeonato:</label>
+            <select id="campeonato-select">
+                <option value="adulto-masculino">Adulto Masculino Série Ouro</option>
+                <option value="feminino">Feminino</option>
+                <option value="veteranos">Veteranos</option>
+                </select>
+        </div>
+
+        <section id="jogos-semana" class="section-container">
+            <h2>Próximos Jogos da Semana - <span id="current-campeonato-jogos">Adulto Masculino</span></h2>
+            <div class="game-list" id="jogos-semana-list">
+                </div>
+        </section>
+
+        <section id="resultados-anteriores" class="section-container">
+            <h2>Resultados da Semana Passada - <span id="current-campeonato-resultados">Adulto Masculino</span></h2>
+            <div class="results-list" id="resultados-anteriores-list">
+                </div>
+        </section>
+
+        <section id="tabelas-artilharia" class="section-container">
+            <h2>Tabelas de Pontos e Artilharia - <span id="current-campeonato-tabelas">Adulto Masculino</span></h2>
+
+            <div id="tabela-pontos-container" class="table-container">
+                <h3>Tabela de Pontos</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Time</th>
+                            <th>P</th>
+                            <th>J</th>
+                            <th>V</th>
+                            <th>E</th>
+                            <th>D</th>
+                            <th>GP</th>
+                            <th>GC</th>
+                            <th>SG</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-pontos-body">
+                        </tbody>
+                </table>
+            </div>
+
+            <div id="artilharia-container" class="table-container">
+                <h3>Artilharia (10 primeiros)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Nome do Jogador</th>
+                            <th>Time</th>
+                            <th>Gols</th>
+                        </tr>
+                    </thead>
+                    <tbody id="artilharia-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Campeonato Municipal de Igrejinha. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Simulação de dados para os campeonatos
+        const dadosCampeonatos = {
+            "adulto-masculino": {
+                nome: "Adulto Masculino",
+                jogosSemana: [
+                    { time1: "Time A (AM)", time2: "Time B (AM)", local: "Campo Municipal", data: "09/08/2025", horario: "19:00" },
+                    { time1: "Time C (AM)", time2: "Time D (AM)", local: "Campo do Bairro", data: "10/08/2025", horario: "16:00" },
+                    { time1: "Time E (AM)", time2: "Time F (AM)", local: "Campo do Bairro", data: "10/08/2025", horario: "16:00" }
+                ],
+                resultadosAnteriores: [
+                    { time1: "Time X (AM)", placar1: 2, time2: "Time Y (AM)", placar2: 1, data: "02/08/2025" },
+                    { time1: "Time W (AM)", placar1: 0, time2: "Time Z (AM)", placar2: 0, data: "03/08/2025" }
+                ],
+                pontos: [
+                    { pos: 1, time: "Time Alfa (AM)", p: 15, j: 5, v: 5, e: 0, d: 0, gp: 15, gc: 2, sg: 13 },
+                    { pos: 2, time: "Time Beta (AM)", p: 12, j: 5, v: 4, e: 0, d: 1, gp: 10, gc: 4, sg: 6 },
+                    { pos: 3, time: "Time Gama (AM)", p: 9, j: 5, v: 3, e: 0, d: 2, gp: 8, gc: 6, sg: 2 }
+                ],
+                artilharia: [
+                    { pos: 1, nome: "João Silva", time: "Time Alfa (AM)", gols: 7 },
+                    { pos: 2, nome: "Pedro Costa", time: "Time Beta (AM)", gols: 5 },
+                    { pos: 2, nome: "Pedro Costa", time: "Time Beta (AM)", gols: 5 },
+                    { pos: 2, nome: "Pedro Costa", time: "Time Beta (AM)", gols: 5 },
+                    
+                ]
+            },
+            "feminino": {
+                nome: "Feminino",
+                jogosSemana: [
+                    { time1: "Time F1", time2: "Time F2", local: "Ginásio da Cidade", data: "09/08/2025", horario: "17:30" },
+                    { time1: "Time F3", time2: "Time F4", local: "Ginásio Esportivo", data: "11/08/2025", horario: "20:00" }
+                ],
+                resultadosAnteriores: [
+                    { time1: "Time FX", placar1: 3, time2: "Time FY", placar2: 1, data: "01/08/2025" }
+                ],
+                pontos: [
+                    { pos: 1, time: "Feminino A", p: 10, j: 4, v: 3, e: 1, d: 0, gp: 9, gc: 1, sg: 8 },
+                    { pos: 2, time: "Feminino B", p: 7, j: 4, v: 2, e: 1, d: 1, gp: 5, gc: 3, sg: 2 }
+                ],
+                artilharia: [
+                    { pos: 1, nome: "Ana Santos", time: "Feminino A", gols: 6 },
+                    { pos: 2, nome: "Bruna Lima", time: "Feminino B", gols: 4 }
+                ]
+            },
+            "veteranos": {
+                nome: "Veteranos",
+                jogosSemana: [
+                    { time1: "Time V1", time2: "Time V2", local: "Campo da Paz", data: "10/08/2025", horario: "09:00" }
+                ],
+                resultadosAnteriores: [
+                    { time1: "Time VX", placar1: 1, time2: "Time VY", placar2: 1, data: "03/08/2025" }
+                ],
+                pontos: [
+                    { pos: 1, time: "Veteranos X", p: 8, j: 3, v: 2, e: 2, d: 0, gp: 7, gc: 3, sg: 4 },
+                    { pos: 2, time: "Veteranos Y", p: 6, j: 3, v: 2, e: 0, d: 1, gp: 6, gc: 4, sg: 2 }
+                ],
+                artilharia: [
+                    { pos: 1, nome: "Carlos Souza", time: "Veteranos X", gols: 3 },
+                    { pos: 2, nome: "Fernando Dias", time: "Veteranos Y", gols: 2 }
+                ]
+            }
+        };
+
+        // Elementos DOM
+        const selectElement = document.getElementById('campeonato-select');
+        const jogosSemanaList = document.getElementById('jogos-semana-list');
+        const resultadosAnterioresList = document.getElementById('resultados-anteriores-list');
+        const tabelaPontosBody = document.getElementById('tabela-pontos-body');
+        const artilhariaBody = document.getElementById('artilharia-body');
+
+        const currentCampeonatoJogos = document.getElementById('current-campeonato-jogos');
+        const currentCampeonatoResultados = document.getElementById('current-campeonato-resultados');
+        const currentCampeonatoTabelas = document.getElementById('current-campeonato-tabelas');
+
+
+        function carregarConteudoCampeonato(campeonato) {
+            const dados = dadosCampeonatos[campeonato];
+
+            // Atualiza os nomes dos campeonatos nas seções
+            currentCampeonatoJogos.textContent = dados.nome;
+            currentCampeonatoResultados.textContent = dados.nome;
+            currentCampeonatoTabelas.textContent = dados.nome;
+
+            // --- Carregar Jogos da Semana ---
+            jogosSemanaList.innerHTML = ''; // Limpa a lista
+            if (dados.jogosSemana.length === 0) {
+                jogosSemanaList.innerHTML = '<p>Nenhum jogo agendado para esta semana.</p>';
+            } else {
+                dados.jogosSemana.forEach(jogo => {
+                    const gameCard = `
+                        <div class="game-card">
+                            <p>${jogo.time1} vs. ${jogo.time2}</p>
+                            <p>Local: ${jogo.local}</p>
+                            <p>Data: ${jogo.data} - Horário: ${jogo.horario}</p>
+                        </div>
+                    `;
+                    jogosSemanaList.insertAdjacentHTML('beforeend', gameCard);
+                });
+            }
+
+
+            // --- Carregar Resultados Anteriores ---
+            resultadosAnterioresList.innerHTML = ''; // Limpa a lista
+            if (dados.resultadosAnteriores.length === 0) {
+                resultadosAnterioresList.innerHTML = '<p>Nenhum resultado registrado para a semana passada.</p>';
+            } else {
+                dados.resultadosAnteriores.forEach(resultado => {
+                    const resultCard = `
+                        <div class="result-card">
+                            <p>${resultado.time1} <span>${resultado.placar1}</span> x <span>${resultado.placar2}</span> ${resultado.time2}</p>
+                            <p>Data: ${resultado.data}</p>
+                        </div>
+                    `;
+                    resultadosAnterioresList.insertAdjacentHTML('beforeend', resultCard);
+                });
+            }
+
+            // --- Carregar Tabela de Pontos ---
+            tabelaPontosBody.innerHTML = ''; // Limpa a tabela
+            dados.pontos.forEach(time => {
+                const row = `
+                    <tr>
+                        <td>${time.pos}</td>
+                        <td>${time.time}</td>
+                        <td>${time.p}</td>
+                        <td>${time.j}</td>
+                        <td>${time.v}</td>
+                        <td>${time.e}</td>
+                        <td>${time.d}</td>
+                        <td>${time.gp}</td>
+                        <td>${time.gc}</td>
+                        <td>${time.sg}</td>
+                    </tr>
+                `;
+                tabelaPontosBody.insertAdjacentHTML('beforeend', row);
+            });
+
+            // --- Carregar Tabela de Artilharia ---
+            artilhariaBody.innerHTML = ''; // Limpa a tabela
+            dados.artilharia.forEach(jogador => {
+                const row = `
+                    <tr>
+                        <td>${jogador.pos}</td>
+                        <td>${jogador.nome}</td>
+                        <td>${jogador.time}</td>
+                        <td>${jogador.gols}</td>
+                    </tr>
+                `;
+                artilhariaBody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+        // Carrega o conteúdo para o campeonato inicial (Adulto Masculino)
+        carregarConteudoCampeonato(selectElement.value);
+
+        // Adiciona o evento de mudança ao seletor
+        selectElement.addEventListener('change', (event) => {
+            carregarConteudoCampeonato(event.target.value);
+        });
+    </script>
+</body>
+</html>
